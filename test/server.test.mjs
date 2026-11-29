@@ -73,9 +73,9 @@ test("workflow: card made, received, picked, packed; server enforces gates", asy
   const staff = await tok(svc, "T-STAFF"), stock = await tok(svc, "T-STOCK"), pick = await tok(svc, "T-PICK"), pack = await tok(svc, "T-PACK");
   assert.equal((await svc.act(staff, "#D-1001", "cardMade")).stage, "card_made");
   assert.equal((await svc.act(staff, "#D-1001", "cardMade")).status, 409); // twice
-  assert.equal((await svc.act(pick, "#D-1001", "setGot", { sku: "DEMO-STL-01", value: 1 })).status, 409); // not received yet
+  assert.equal((await svc.act(pick, "#D-1001", "setGot", { sku: "DEMO-STL-01", value: 1 })).status, 404); // picker cannot even see it yet
   assert.equal((await svc.act(stock, "#D-1001", "cardReceived")).stage, "card_received");
-  assert.equal((await svc.act(pack, "#D-1001", "packed")).status, 409); // nothing picked
+  assert.equal((await svc.act(pack, "#D-1001", "packed")).status, 404); // packing cannot see it yet
   assert.equal((await svc.act(pick, "#D-1001", "setGot", { sku: "DEMO-STL-01", value: 1 })).stage, "picking");
   assert.equal((await svc.act(pick, "#D-1001", "setGot", { sku: "DEMO-MUF-02", value: 1 })).stage, "picking");
   assert.equal((await svc.act(pack, "#D-1001", "packed")).status, 409); // 1 of 2 missing
@@ -84,7 +84,7 @@ test("workflow: card made, received, picked, packed; server enforces gates", asy
   const last = await svc.act(pick, "#D-1001", "setGot", { sku: "DEMO-MUF-02", value: 2 });
   assert.equal(last.stage, "ready_pack"); assert.equal(last.state.short["DEMO-MUF-02"], false);
   assert.equal((await svc.act(pack, "#D-1001", "packed")).stage, "packed");
-  assert.equal((await svc.act(pick, "#D-1001", "setGot", { sku: "DEMO-MUF-02", value: 0 })).status, 409); // packed order locked
+  assert.equal((await svc.act(pick, "#D-1001", "setGot", { sku: "DEMO-MUF-02", value: 0 })).status, 404); // packed order out of picker view
 });
 test("input validation: bad counts, unknown line/order/action", async () => {
   const { svc } = mk();
@@ -111,7 +111,7 @@ test("undo card made only before the stock room receives it", async () => {
   const staff = await tok(svc, "T-STAFF"), stock = await tok(svc, "T-STOCK");
   assert.equal((await svc.act(staff, "#D-1002", "undoCardMade")).stage, "card_pending");
   await svc.act(staff, "#D-1002", "cardMade"); await svc.act(stock, "#D-1002", "cardReceived");
-  assert.equal((await svc.act(staff, "#D-1002", "undoCardMade")).status, 409);
+  assert.equal((await svc.act(staff, "#D-1002", "undoCardMade")).status, 404); // staff no longer sees it
 });
 test("event log: employee ID and server time from the real caller, client cannot set them", async () => {
   const { svc, adapter } = mk();
@@ -122,7 +122,33 @@ test("event log: employee ID and server time from the real caller, client cannot
 });
 test("storage is reported as non-persistent test fixtures", async () => {
   const { svc } = mk();
-  const r = await svc.listOrders(await tok(svc, "T-STAFF"));
+  const r = await svc.listOrders(await tok(svc, "T-STOCK"));
   assert.equal(r.storage.persistent, false);
   assert.equal(r.orders.length, ORDERS.length);
+});
+
+test("reads are role filtered, deny by default", async () => {
+  const { svc } = mk();
+  const ids = async (id) => (await svc.listOrders(await tok(svc, id))).orders.map((o) => o.id).sort();
+  assert.deepEqual(await ids("T-STAFF"), ["#D-1001", "#D-1002"]);
+  assert.deepEqual(await ids("T-PICK"), ["#D-1003", "#D-1004", "#D-1005"]);
+  assert.deepEqual(await ids("T-PACK"), ["#D-1004", "#D-1005"]);
+  assert.equal((await ids("T-STOCK")).length, 5);
+});
+test("unknown role sees nothing and can do nothing", async () => {
+  const adapter = createMemoryAdapter({ users: [{ employeeId: "T-ODD", name: "O", role: "intern", passwordHash: hashPassword(PW) }] });
+  const svc = createService({ adapter, secret: "q".repeat(32) });
+  const t = (await svc.login("T-ODD", PW)).token;
+  assert.deepEqual((await svc.listOrders(t)).orders, []);
+  assert.equal((await svc.act(t, "#D-1001", "cardMade")).status, 403);
+});
+test("logout revokes the session on the server, a new login works", async () => {
+  const { svc } = mk();
+  const t = await tok(svc, "T-STAFF");
+  assert.ok(await svc.me(t));
+  await svc.logout(t);
+  assert.equal(await svc.me(t), null);
+  assert.equal((await svc.act(t, "#D-1001", "cardMade")).status, 401);
+  await new Promise((r) => setTimeout(r, 5));
+  assert.ok(await svc.me(await tok(svc, "T-STAFF")));
 });

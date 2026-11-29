@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const r = await build({
   entryPoints: ["demo/standalone-entry.jsx"], bundle: true, write: false, minify: true,
   loader: { ".js": "jsx", ".png": "dataurl" }, jsx: "automatic", format: "iife",
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: { "process.env.NODE_ENV": '"production"', "process.env.NEXT_PUBLIC_TYS_MODE": '"demo"' },
 });
 const js = r.outputFiles[0].text.replace(/<\/script/g, "<\\/script");
 const css = readFileSync("app/globals.css", "utf8");

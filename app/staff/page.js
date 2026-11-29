@@ -1,11 +1,10 @@
 "use client";
 import Shell from "../components/Shell";
-import { ORDERS } from "../demo-data";
 import { useDemo, stageOf } from "../demo-store";
 
 export default function Staff() {
   const d = useDemo();
-  const list = ORDERS.filter((o) => stageOf(o, d.s[o.id]) === "card_pending" || o.emb);
+  const list = d.orders.filter((o) => stageOf(o, d.s[o.id]) === "card_pending" || o.emb);
   return (
     <Shell title="Staff: cards and embroidery" active="/staff">
       <p className="muted">Demo only: taps are kept in this browser and are not saved to the Sheet. In the live app, one tap is planned to save automatically, with no Save button.</p>

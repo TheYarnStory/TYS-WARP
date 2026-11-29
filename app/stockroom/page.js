@@ -1,6 +1,6 @@
 "use client";
 import Shell from "../components/Shell";
-import { ORDERS, STAGES } from "../demo-data";
+import { STAGES } from "../demo-data";
 import { useDemo, stageOf } from "../demo-store";
 
 const COLS = [["card_made", "On the way"], ["card_received", "Card received"], ["picking", "Picking"], ["ready_pack", "Ready to pack"], ["packed", "Packed"]];
@@ -13,7 +13,7 @@ export default function Stock() {
       <p className="muted">Provisional: orders are shown here from CARD MADE. Whether new orders should appear earlier as "card pending" is still to be decided. Embroidery orders have separate records for given out and back, kept apart from the staff EMB DONE tap. Tap an order number for its life cycle.</p>
       <div className="kds five">
         {COLS.map(([k, l]) => {
-          const here = ORDERS.filter((o) => stageOf(o, d.s[o.id]) === k);
+          const here = d.orders.filter((o) => stageOf(o, d.s[o.id]) === k);
           return (
             <section key={k}>
               <h3>{l} <span className="count">{here.length}</span></h3>

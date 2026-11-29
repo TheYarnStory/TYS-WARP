@@ -1,6 +1,17 @@
 // Single source for the visible change history. Keep in step with CHANGELOG.md and package.json.
 export const CHANGELOG = [
   {
+    version: "0.11.0",
+    date: "2026-11-29",
+    status: "Design preview",
+    changes: [
+      "Sign-in page now signs in against the server (local test mode) and opens the screen for your role.",
+      "All screens read and write through the server in local test mode: staff see only their own screens and orders; sign out ends the session on the server.",
+      "Local test mode is labelled on every screen: made-up orders, held in server memory, not saved.",
+      "The one-file demo keeps browser-only state and has no sign-in.",
+    ],
+  },
+  {
     version: "0.10.0",
     date: "2026-11-29",
     status: "Design preview",

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Shell from "../components/Shell";
-import { ORDERS, STAGES } from "../demo-data";
+import { STAGES } from "../demo-data";
 import { useDemo, stageOf } from "../demo-store";
 
 const FIELDS = [["id", "Order number"], ["date", "Date (YYYY-MM-DD)"], ["awb", "AWB"], ["customer", "Customer name"], ["state", "State"], ["city", "City"]];
@@ -10,7 +10,7 @@ const norm = (v) => String(v || "").toLowerCase().replace(/[#\s]/g, "");
 export default function Orders() {
   const d = useDemo();
   const [f, setF] = useState({});
-  const rows = ORDERS.filter((o) => FIELDS.every(([k]) => !f[k] || norm(o[k]).includes(norm(f[k]))));
+  const rows = d.orders.filter((o) => FIELDS.every(([k]) => !f[k] || norm(o[k]).includes(norm(f[k]))));
   return (
     <Shell title="Orders" active="/orders">
       <p className="muted">Demo data only. Each box narrows the list; all boxes must match. Matching ignores capitals, spaces and the # sign.</p>

@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
 import Shell from "../components/Shell";
-import { ORDERS } from "../demo-data";
 import { useDemo, stageOf } from "../demo-store";
 
 const STEPS = [
@@ -16,18 +15,19 @@ const ORDER = STEPS.map((s) => s[0]);
 
 export default function Lifecycle() {
   const d = useDemo();
-  const [id, setId] = useState(ORDERS[1].id);
+  const [id, setId] = useState("");
   useEffect(() => {
     const h = decodeURIComponent(window.location.hash.slice(1));
-    if (ORDERS.some((o) => o.id === h)) setId(h);
+    if (d.orders.some((o) => o.id === h)) setId(h);
   }, []);
-  const o = ORDERS.find((x) => x.id === id);
+  const o = d.orders.find((x) => x.id === id) || d.orders[0];
+  if (!o) return <Shell title="Order life cycle" active="/lifecycle"><p className="muted">No orders visible for your role.</p></Shell>;
   const st = stageOf(o, d.s[o.id]);
   const at = ORDER.indexOf(st);
   return (
     <Shell title="Order life cycle" active="/lifecycle">
-      <label className="sel">Order <select value={id} onChange={(e) => { setId(e.target.value); window.location.hash = e.target.value; }}>
-        {ORDERS.map((x) => <option key={x.id}>{x.id}</option>)}
+      <label className="sel">Order <select value={o.id} onChange={(e) => { setId(e.target.value); window.location.hash = e.target.value; }}>
+        {d.orders.map((x) => <option key={x.id}>{x.id}</option>)}
       </select></label>
       <ol className="steps">
         {STEPS.map(([k, l], i) => {

@@ -38,11 +38,20 @@ test("role and gate enforcement over HTTP, event time and id from server", async
   const j = await r.json(); assert.equal(j.stage, "ready_pack"); assert.equal(j.storage.persistent, false);
   assert.equal(j.event.employeeId, "E-PICK");
   assert.equal((await post("/api/orders/%23D-1004", { action: "packed" }, { cookie: pack })).status, 200);
-  const list = await (await fetch(B + "/api/orders", { headers: { cookie: staff } })).json();
+  const list = await (await fetch(B + "/api/orders", { headers: { cookie: pack } })).json();
   assert.equal(list.orders.find((o) => o.id === "#D-1004").stage, "packed");
+  const sl = await (await fetch(B + "/api/orders", { headers: { cookie: staff } })).json();
+  assert.ok(!sl.orders.some((o) => o.id === "#D-1004"), "staff must not read packing orders");
   assert.equal(list.storage.kind, "memory-test-fixtures");
 });
 test("tampered cookie refused", async () => {
   const { cookie } = await login("E-STAFF");
   assert.equal((await fetch(B + "/api/me", { headers: { cookie: cookie + "x" } })).status, 401);
+});
+
+test("logout kills the cookie server side", async () => {
+  const { cookie } = await login("E-STOCK");
+  assert.equal((await fetch(B + "/api/me", { headers: { cookie } })).status, 200);
+  assert.equal((await post("/api/logout", {}, { cookie })).status, 200);
+  assert.equal((await fetch(B + "/api/me", { headers: { cookie } })).status, 401);
 });

@@ -2,6 +2,10 @@
 
 Version numbers follow MAJOR.MINOR.PATCH. 0.x means design and build in progress. 1.0.0 is the first version staff use for real work. MINOR goes up for each new screen or feature, PATCH for fixes. Every change is listed here and on the in-app Version history page.
 
+## 0.11.0 - 2026-11-29 (design preview)
+- Sign-in and all screens use the server in local test mode (made-up orders in server memory, not saved), role-limited screens and reads, server-side sign out.
+- One-file demo keeps browser-only state, no sign-in.
+
 ## 0.10.0 - 2026-11-29 (design preview)
 - Node.js server side: sign-in (hashed passwords, signed session cookie, lockout), role-checked actions, server-side workflow rules shared with the demo screens.
 - Replaceable data adapter; only a memory test-fixtures adapter exists (not live saving, no Sheet or Supabase).

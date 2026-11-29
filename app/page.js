@@ -1,15 +1,29 @@
 "use client";
 import { useState } from "react";
 import { CHANGELOG } from "./changelog";
+import { MODE } from "./demo-store";
+import { LANDING } from "./components/Shell";
 
 export default function Login() {
   const [show, setShow] = useState(false);
   const [msg, setMsg] = useState("");
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
-    // Design preview only: nothing is sent or stored.
-    setMsg("Design preview. Sign-in is not connected yet.");
+    if (MODE === "demo") {
+      // One-file demo: no server exists, nothing is sent or stored.
+      setMsg("Design preview. Sign-in is not connected in this demo file.");
+      return;
+    }
+    const form = new FormData(e.target);
+    try {
+      const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ employeeId: form.get("eid"), password: form.get("pw") }) });
+      const j = await r.json();
+      if (!r.ok) { setMsg(j.error || "Could not sign in."); return; }
+      window.location.assign(LANDING[j.user.role] || "/");
+    } catch (err) {
+      setMsg("Server not reachable.");
+    }
   }
 
   return (

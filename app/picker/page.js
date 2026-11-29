@@ -1,14 +1,13 @@
 "use client";
 import { useState } from "react";
 import Shell from "../components/Shell";
-import { ORDERS } from "../demo-data";
 import { useDemo, stageOf, lineDone } from "../demo-store";
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 export default function Picker() {
   const d = useDemo();
-  const LIST = ORDERS.filter((o) => ["card_received", "picking", "ready_pack"].includes(stageOf(o, d.s[o.id])));
+  const LIST = d.orders.filter((o) => ["card_received", "picking", "ready_pack"].includes(stageOf(o, d.s[o.id])));
   const [pick, setPick] = useState(null);
   const o = LIST.find((x) => x.id === pick) || LIST[0];
   return (

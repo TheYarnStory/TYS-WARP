@@ -1,11 +1,10 @@
 "use client";
 import Shell from "../components/Shell";
-import { ORDERS } from "../demo-data";
 import { useDemo, stageOf } from "../demo-store";
 
 export default function Packing() {
   const d = useDemo();
-  const rows = ORDERS.filter((o) => ["picking", "ready_pack", "packed"].includes(stageOf(o, d.s[o.id])));
+  const rows = d.orders.filter((o) => ["picking", "ready_pack", "packed"].includes(stageOf(o, d.s[o.id])));
   return (
     <Shell title="Packing" active="/packing">
       <p className="muted">An order can be packed only after every piece is picked. A shortage blocks packing until the missing piece is picked.</p>
