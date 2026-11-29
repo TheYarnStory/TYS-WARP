@@ -7,7 +7,7 @@ export const CHANGELOG = [
     changes: [
       "Consolidation: one shared demo state, so staff, stock room, picker, packing and life-cycle screens agree.",
       "Demo state is kept in this browser only and survives refresh. Reset demo data button added.",
-      "Shortage can be flagged, resolved or unflagged; packing is blocked until every line is picked or resolved.",
+      "A shortage flag is only a note; packing stays blocked until every piece is picked.",
       "Staff screen text now says taps are demo only and not saved.",
     ],
   },

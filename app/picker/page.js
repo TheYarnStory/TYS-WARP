@@ -30,20 +30,16 @@ export default function Picker() {
               const s = d.s[o.id];
               const c = s.got[i.sku] || 0;
               const flagged = !!s.short[i.sku];
-              const res = !!s.resolved[i.sku];
               return (
                 <div key={i.sku} className="pickrow">
                   <span>{i.name}<br /><small>{i.sku} · ordered {i.qty}</small></span>
                   <span className="acts">
-                    <button type="button" className="alt step" disabled={res} onClick={() => d.setGot(o.id, i.sku, c - 1, i.qty)} aria-label="One less">-</button>
+                    <button type="button" className="alt step" onClick={() => d.setGot(o.id, i.sku, c - 1, i.qty)} aria-label="One less">-</button>
                     <b className="pq">{c} of {i.qty}</b>
-                    <button type="button" className="alt step" disabled={res} onClick={() => d.setGot(o.id, i.sku, c + 1, i.qty)} aria-label="One more">+</button>
-                    {res ? (
-                      <span className="chip c-orange">Short {i.qty - c}, resolved</span>
-                    ) : flagged ? (
+                    <button type="button" className="alt step" onClick={() => d.setGot(o.id, i.sku, c + 1, i.qty)} aria-label="One more">+</button>
+                    {flagged && c < i.qty ? (
                       <>
                         <span className="chip c-red">Short {i.qty - c}</span>
-                        <button type="button" onClick={() => d.resolve(o.id, i.sku)}>Resolve</button>
                         <button type="button" className="alt" onClick={() => d.flagShort(o.id, i.sku, false)}>Unflag</button>
                       </>
                     ) : (
@@ -57,9 +53,9 @@ export default function Picker() {
               const s = d.s[o.id];
               const left = o.items.reduce((a, i) => a + (lineDone(s, i) ? 0 : i.qty - (s.got[i.sku] || 0)), 0);
               return left === 0 ? (
-                <div className="okbox">All lines are picked or resolved. Ready to hand to packing.</div>
+                <div className="okbox">Every piece is picked. Ready to hand to packing.</div>
               ) : (
-                <div className="warn">{plural(left, "piece")} still to pick. Packing stays blocked until every line is picked or its shortage is resolved.</div>
+                <div className="warn">{plural(left, "piece")} still to pick. Packing stays blocked until every piece is picked. A shortage flag is only a note for the stock room.</div>
               );
             })()}
           </section>

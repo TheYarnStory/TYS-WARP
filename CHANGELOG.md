@@ -4,7 +4,7 @@ Version numbers follow MAJOR.MINOR.PATCH. 0.x means design and build in progress
 
 ## 0.8.1 - 2026-11-29 (design preview)
 - Consolidation: one shared demo state across all screens, kept in this browser only; Reset demo data button.
-- Shortage flag, resolve and unflag; packing blocked until each line is picked or resolved.
+- Shortage flag is only a note; packing stays blocked until every piece is picked.
 - Staff screen says taps are demo only and not saved.
 
 ## 0.8.0 - 2026-11-29 (design preview)

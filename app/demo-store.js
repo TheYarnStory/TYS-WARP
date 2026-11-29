@@ -12,7 +12,7 @@ const startGot = (o) =>
     : {};
 const fresh = () =>
   Object.fromEntries(
-    ORDERS.map((o) => [o.id, { base: ["ready_pack", "picking"].includes(o.stage) ? "card_received" : o.stage, embDone: false, got: startGot(o), short: {}, resolved: {}, packed: false }])
+    ORDERS.map((o) => [o.id, { base: ["ready_pack", "picking"].includes(o.stage) ? "card_received" : o.stage, embDone: false, got: startGot(o), short: {}, packed: false }])
   );
 const listeners = new Set();
 let state = null;
@@ -34,7 +34,7 @@ function save(next) {
 
 export const lineKey = (i) => i.sku;
 export function lineDone(s, i) {
-  return (s.got[lineKey(i)] || 0) >= i.qty || !!s.resolved[lineKey(i)];
+  return (s.got[lineKey(i)] || 0) >= i.qty;
 }
 export function stageOf(o, s) {
   if (s.packed) return "packed";
@@ -67,9 +67,12 @@ export function useDemo() {
     cardMade: (id) => upd(id, { base: "card_made" }),
     cardReceived: (id) => upd(id, { base: "card_received" }),
     embDone: (id) => upd(id, { embDone: true }),
-    setGot: (id, sku, v, qty) => upd(id, { got: { ...load()[id].got, [sku]: Math.max(0, Math.min(qty, v)) } }),
-    flagShort: (id, sku, on) => upd(id, { short: { ...load()[id].short, [sku]: on }, resolved: on ? load()[id].resolved : { ...load()[id].resolved, [sku]: false } }),
-    resolve: (id, sku) => upd(id, { resolved: { ...load()[id].resolved, [sku]: true } }),
+    setGot: (id, sku, v, qty) => {
+      const n = Math.max(0, Math.min(qty, v));
+      const cur = load()[id];
+      upd(id, { got: { ...cur.got, [sku]: n }, short: n >= qty ? { ...cur.short, [sku]: false } : cur.short });
+    },
+    flagShort: (id, sku, on) => upd(id, { short: { ...load()[id].short, [sku]: on } }),
     packed: (id) => upd(id, { packed: true }),
     reset: () => save(fresh()),
   };

@@ -9,7 +9,7 @@ const STEPS = [
   ["card_made", "Card made"],
   ["card_received", "Card received in stock room"],
   ["picking", "Picking"],
-  ["ready_pack", "All lines picked or resolved"],
+  ["ready_pack", "Every piece picked"],
   ["packed", "Packed"],
 ];
 const ORDER = STEPS.map((s) => s[0]);

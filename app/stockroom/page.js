@@ -25,7 +25,7 @@ export default function Stock() {
                     <a className="olink" href={"/lifecycle#" + encodeURIComponent(o.id)}><b>{o.id}</b></a>
                     <span>{pcs(o)} {pcs(o) === 1 ? "piece" : "pieces"}</span>
                     {o.emb && <em className="badge">{st.embDone ? "Embroidery done" : "Embroidery handed over"}</em>}
-                    {o.items.some((i) => st.short[i.sku] && !st.resolved[i.sku]) && <em className="badge bad">Shortage open</em>}
+                    {o.items.some((i) => st.short[i.sku]) && <em className="badge bad">Shortage open</em>}
                     {k === "card_made" && <button type="button" className="alt" onClick={() => d.cardReceived(o.id)}>Mark card received</button>}
                   </article>
                 );
