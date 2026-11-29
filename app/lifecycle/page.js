@@ -1,0 +1,42 @@
+"use client";
+import { useEffect, useState } from "react";
+import Shell from "../components/Shell";
+import { ORDERS, STAGES } from "../demo-data";
+
+const STEPS = [
+  ["card_pending", "Order received"],
+  ["card_made", "Card made"],
+  ["card_received", "Card received in stock room"],
+  ["picking", "Picking"],
+  ["ready_pack", "Packed and ready"],
+];
+const ORDER = STEPS.map((s) => s[0]);
+
+export default function Lifecycle() {
+  const [id, setId] = useState(ORDERS[1].id);
+  useEffect(() => {
+    const h = decodeURIComponent(window.location.hash.slice(1));
+    if (ORDERS.some((o) => o.id === h)) setId(h);
+  }, []);
+  const o = ORDERS.find((x) => x.id === id);
+  const at = ORDER.indexOf(o.stage);
+  return (
+    <Shell title="Order life cycle" active="/lifecycle">
+      <label className="sel">Order <select value={id} onChange={(e) => { setId(e.target.value); window.location.hash = e.target.value; }}>
+        {ORDERS.map((x) => <option key={x.id}>{x.id}</option>)}
+      </select></label>
+      <ol className="steps">
+        {STEPS.map(([k, l], i) => {
+          const state = i < at ? "green" : i === at ? STAGES[o.stage].color : "grey";
+          return (
+            <li key={k} className={state}>
+              <b>{l}</b>
+              <span>{i <= at ? "By: not recorded in demo · Time: not recorded" : "Waiting"}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="muted">In the live app each step shows who tapped it and when, from the real tap. Missing records stay marked as not recorded.</p>
+    </Shell>
+  );
+}

@@ -13,7 +13,7 @@ export default function Stock() {
             <h3>{l} <span className="count">{ORDERS.filter((o) => o.stage === k).length}</span></h3>
             {ORDERS.filter((o) => o.stage === k).map((o) => (
               <article key={o.id} className={"kcard " + STAGES[o.stage].color}>
-                <b>{o.id}</b>
+                <a className="olink" href={"/lifecycle#" + encodeURIComponent(o.id)}><b>{o.id}</b></a>
                 <span>{o.items.reduce((a, i) => a + i.qty, 0)} {o.items.reduce((a, i) => a + i.qty, 0) === 1 ? "piece" : "pieces"}</span>
                 {o.emb && <em className="badge">Embroidery handed over</em>}
                 {k === "card_made" && <button type="button" className="alt">Mark card received</button>}

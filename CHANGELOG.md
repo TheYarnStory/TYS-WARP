@@ -2,6 +2,11 @@
 
 Version numbers follow MAJOR.MINOR.PATCH. 0.x means design and build in progress. 1.0.0 is the first version staff use for real work. MINOR goes up for each new screen or feature, PATCH for fixes. Every change is listed here and on the in-app Version history page.
 
+## 0.8.0 - 2026-11-29 (design preview)
+- Picker: pick by piece count with a short-by amount.
+- Staff screen: CARD MADE and EMB DONE buttons.
+- Order life-cycle view; missing who/when stays "not recorded".
+
 ## 0.7.0 - 2026-11-29 (design preview)
 - Desktop role screens on demo data: Home, Stock room, Picker, Packing, Admin.
 - Packing is blocked until every line is picked.

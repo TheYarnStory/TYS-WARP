@@ -2,9 +2,11 @@ import { CHANGELOG } from "../changelog";
 
 const NAV = [
   ["/home", "Home"],
+  ["/staff", "Staff"],
   ["/stockroom", "Stock room"],
   ["/picker", "Picker"],
   ["/packing", "Packing"],
+  ["/lifecycle", "Life cycle"],
   ["/admin", "Admin"],
 ];
 

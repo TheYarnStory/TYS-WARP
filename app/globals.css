@@ -58,3 +58,9 @@ body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color
 .chip{padding:2px 10px;border-radius:10px;font-size:12px}.c-green{background:#d9f0d9}.c-orange{background:#fff2a8}
 .card{background:#fff;border:1px solid #ddd0bd;border-radius:10px;padding:18px;max-width:640px}.card h2{margin:0 0 4px;font-size:18px}.card input{width:100%;padding:9px 10px;border:1px solid #c9b9a3;border-radius:6px;font:inherit}
 .card label{display:block;margin:12px 0 4px;font-size:12px;color:#7a6652}.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px}
+
+.step{padding:4px 12px!important;min-width:34px}.pq{min-width:64px;text-align:center}
+.olink{color:inherit;text-decoration:none}.olink:hover b{text-decoration:underline}
+.steps{list-style:none;margin:18px 0;padding:0;max-width:640px}.steps li{background:#fff;border:1px solid #ddd0bd;border-left:8px solid #bbb;border-radius:8px;padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:3px}
+.steps li span{font-size:13px;color:#7a6652}.steps li.green{border-left-color:#2e7d32}.steps li.orange{border-left-color:#ef8f00}.steps li.red{border-left-color:#c62828}.steps li.grey{opacity:.6}
+label.sel{display:block;margin-top:12px;font-size:13px;color:#7a6652}label.sel select{margin-left:8px;padding:6px 10px;border:1px solid #c9b9a3;border-radius:6px;font:inherit}

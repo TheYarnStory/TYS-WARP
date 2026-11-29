@@ -1,6 +1,16 @@
 // Single source for the visible change history. Keep in step with CHANGELOG.md and package.json.
 export const CHANGELOG = [
   {
+    version: "0.8.0",
+    date: "2026-11-29",
+    status: "Design preview",
+    changes: [
+      "Picker: pick by piece count (for example 2 of 3) with short-by amount, not only whole lines.",
+      "Staff screen: CARD MADE and EMB DONE one-tap buttons.",
+      "Order life-cycle view from any stock-room card, with who and when shown as not recorded when missing.",
+    ],
+  },
+  {
     version: "0.7.0",
     date: "2026-11-29",
     status: "Design preview",
