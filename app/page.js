@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { CHANGELOG } from "./changelog";
 
 export default function Login() {
   const [show, setShow] = useState(false);
@@ -21,7 +22,7 @@ export default function Login() {
           <h2>TYS-WARP</h2>
           <p>One place for orders, cards, the stock room, picking and packing.</p>
         </div>
-        <small>The Yarn Story operations</small>
+        <small>The Yarn Story operations · <a className="vlink" href="/changelog">Version {CHANGELOG[0].version}</a></small>
       </section>
       <section className="panel">
         <form className="box" onSubmit={submit} autoComplete="off">

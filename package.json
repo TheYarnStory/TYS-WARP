@@ -1,6 +1,6 @@
 {
-  "name": "app",
-  "version": "0.1.0",
+  "name": "tys-warp",
+  "version": "0.6.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -11,5 +11,6 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
-  }
+  },
+  "description": "TYS-WARP: The Yarn Story operations app"
 }

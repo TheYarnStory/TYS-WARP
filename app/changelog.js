@@ -1,0 +1,19 @@
+// Single source for the visible change history. Keep in step with CHANGELOG.md and package.json.
+export const CHANGELOG = [
+  {
+    version: "0.6.0",
+    date: "2026-11-29",
+    status: "Design preview",
+    changes: [
+      "Login page with The Yarn Story logo: Employee ID and password.",
+      "Version number shown in the app, with this change history.",
+      "Sign-in is not connected yet. No data in this version.",
+    ],
+  },
+  {
+    version: "0.5.0",
+    date: "2026-11-28",
+    status: "Design document",
+    changes: ["Role screens design volume: staff, stock room, picker, packing, admin."],
+  },
+];
