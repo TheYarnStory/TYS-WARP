@@ -1,6 +1,17 @@
 // Single source for the visible change history. Keep in step with CHANGELOG.md and package.json.
 export const CHANGELOG = [
   {
+    version: "0.8.1",
+    date: "2026-11-29",
+    status: "Design preview",
+    changes: [
+      "Consolidation: one shared demo state, so staff, stock room, picker, packing and life-cycle screens agree.",
+      "Demo state is kept in this browser only and survives refresh. Reset demo data button added.",
+      "Shortage can be flagged, resolved or unflagged; packing is blocked until every line is picked or resolved.",
+      "Staff screen text now says taps are demo only and not saved.",
+    ],
+  },
+  {
     version: "0.8.0",
     date: "2026-11-29",
     status: "Design preview",

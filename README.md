@@ -2,7 +2,7 @@
 
 Operations web app for The Yarn Story (orders, card writing, stock room, picking, packing).
 
-Version 0.8.0 (see CHANGELOG.md). Status: design stage. This repository holds code only. It must never contain customer records, order exports, API keys, passwords or staff email lists.
+Version 0.8.1 (see CHANGELOG.md). Status: design stage. This repository holds code only. It must never contain customer records, order exports, API keys, passwords or staff email lists.
 
 ## Run the preview
 ```

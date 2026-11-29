@@ -2,6 +2,11 @@
 
 Version numbers follow MAJOR.MINOR.PATCH. 0.x means design and build in progress. 1.0.0 is the first version staff use for real work. MINOR goes up for each new screen or feature, PATCH for fixes. Every change is listed here and on the in-app Version history page.
 
+## 0.8.1 - 2026-11-29 (design preview)
+- Consolidation: one shared demo state across all screens, kept in this browser only; Reset demo data button.
+- Shortage flag, resolve and unflag; packing blocked until each line is picked or resolved.
+- Staff screen says taps are demo only and not saved.
+
 ## 0.8.0 - 2026-11-29 (design preview)
 - Picker: pick by piece count with a short-by amount.
 - Staff screen: CARD MADE and EMB DONE buttons.

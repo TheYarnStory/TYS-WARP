@@ -36,7 +36,7 @@ body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color
 .body{display:flex;min-height:calc(100vh - 50px)}
 .body nav{width:190px;background:#ebe1d3;padding:14px 0;display:flex;flex-direction:column}
 .body nav a{display:block;padding:10px 20px;color:#2b2118;text-decoration:none}.body nav a.on{background:#fff;font-weight:600;border-left:4px solid #5a3a22}
-.body nav .out{margin-top:auto;color:#7a6652}.body nav .navver{font-size:12px;color:#7a6652}
+.body nav .out{color:#7a6652}.body nav .navver{font-size:12px;color:#7a6652}
 .content{flex:1;padding:20px 26px;min-width:0}.content h1{font:600 24px Georgia,serif;margin:0 0 6px}
 .muted{color:#7a6652}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;max-width:760px}
@@ -64,3 +64,7 @@ body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color
 .steps{list-style:none;margin:18px 0;padding:0;max-width:640px}.steps li{background:#fff;border:1px solid #ddd0bd;border-left:8px solid #bbb;border-radius:8px;padding:12px 14px;margin-bottom:10px;display:flex;flex-direction:column;gap:3px}
 .steps li span{font-size:13px;color:#7a6652}.steps li.green{border-left-color:#2e7d32}.steps li.orange{border-left-color:#ef8f00}.steps li.red{border-left-color:#c62828}.steps li.grey{opacity:.6}
 label.sel{display:block;margin-top:12px;font-size:13px;color:#7a6652}label.sel select{margin-left:8px;padding:6px 10px;border:1px solid #c9b9a3;border-radius:6px;font:inherit}
+.kds.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.badge.bad{background:#f8d7d7}.c-red{background:#f8d7d7}
+.body nav .reset{margin:auto 12px 8px;background:#fff;color:#5a3a22}
+.body nav .out{margin-top:0}
