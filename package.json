@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "demo:html": "node demo/build-standalone.mjs"
+    "demo:html": "node demo/build-standalone.mjs",
+    "test": "node --test test/server.test.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

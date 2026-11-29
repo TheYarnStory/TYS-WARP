@@ -32,20 +32,7 @@ function save(next) {
   listeners.forEach((f) => f());
 }
 
-export const lineKey = (i) => i.sku;
-export function lineDone(s, i) {
-  return (s.got[lineKey(i)] || 0) >= i.qty;
-}
-export function stageOf(o, s) {
-  if (s.packed) return "packed";
-  const done = o.items.every((i) => lineDone(s, i));
-  if (["card_received", "picking", "ready_pack"].includes(s.base)) {
-    if (done) return "ready_pack";
-    if (o.items.some((i) => (s.got[lineKey(i)] || 0) > 0)) return "picking";
-    return "card_received";
-  }
-  return s.base;
-}
+export { lineDone, stageOf } from "../lib/rules.js";
 
 export function useDemo() {
   const [, tick] = useState(0);
