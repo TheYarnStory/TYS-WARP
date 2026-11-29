@@ -5,12 +5,16 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "demo:html": "node demo/build-standalone.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
-  "description": "TYS-WARP: The Yarn Story operations app"
+  "description": "TYS-WARP: The Yarn Story operations app",
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
 }

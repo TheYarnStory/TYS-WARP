@@ -14,3 +14,6 @@ Open http://localhost:3000. The login page is a design preview: sign-in is not c
 ## Planned structure
 - One login page, then a separate screen per role (staff, stock room, picker, packing, admin).
 - Google Sheets stays the source of truth; staff never see the Sheet.
+
+## One-file demo
+`npm i` then `npm run demo:html` builds `demo/TYS-WARP-demo.html`: the real screens on demo data in a single file that opens by double click. Demo only: no sign-in, no shared saving. The built file is not committed.
