@@ -1,6 +1,17 @@
 // Single source for the visible change history. Keep in step with CHANGELOG.md and package.json.
 export const CHANGELOG = [
   {
+    version: "0.10.0",
+    date: "2026-11-29",
+    status: "Design preview",
+    changes: [
+      "Server side added (Node.js): Employee ID and password sign-in with hashed passwords, signed session cookie, login lockout, and role checks on every action.",
+      "Workflow rules now run on the server and are shared with the demo screens: packing blocked until every piece is picked; embroidery only warns (rule pending).",
+      "Data goes through a replaceable adapter. Only a test-fixtures memory adapter exists: it is not live saving and nothing is stored. No Sheet or Supabase connection.",
+      "Screens are not yet wired to the server; the demo screens still use browser-only demo state.",
+    ],
+  },
+  {
     version: "0.9.0",
     date: "2026-11-29",
     status: "Design preview",

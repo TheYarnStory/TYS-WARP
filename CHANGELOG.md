@@ -2,6 +2,11 @@
 
 Version numbers follow MAJOR.MINOR.PATCH. 0.x means design and build in progress. 1.0.0 is the first version staff use for real work. MINOR goes up for each new screen or feature, PATCH for fixes. Every change is listed here and on the in-app Version history page.
 
+## 0.10.0 - 2026-11-29 (design preview)
+- Node.js server side: sign-in (hashed passwords, signed session cookie, lockout), role-checked actions, server-side workflow rules shared with the demo screens.
+- Replaceable data adapter; only a memory test-fixtures adapter exists (not live saving, no Sheet or Supabase).
+- Screens not yet wired to the server.
+
 ## 0.9.0 - 2026-11-29 (design preview)
 - Picker shows the full order incl. gift/order note and per-line personalisation text.
 - Embroidery: separate given-out and back records in the stock room, apart from staff EMB DONE; packing warns but does not block (rule pending).
