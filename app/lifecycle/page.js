@@ -40,6 +40,9 @@ export default function Lifecycle() {
           );
         })}
       </ol>
+      {o.emb && (
+        <div className="warn"><b>Embroidery records (separate from the steps above):</b> given out by stock room: {d.s[o.id].embHanded ? "yes" : "no"} · back in stock room: {d.s[o.id].embReturned ? "yes" : "no"} · EMB DONE tapped by staff: {d.s[o.id].embDone ? "yes" : "no"}. Order of these steps is not a rule yet.</div>
+      )}
       <p className="muted">In the live app each step is planned to show who tapped it and when, from the real tap. Missing records stay marked as not recorded.</p>
     </Shell>
   );

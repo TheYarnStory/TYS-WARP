@@ -2,6 +2,11 @@
 
 Version numbers follow MAJOR.MINOR.PATCH. 0.x means design and build in progress. 1.0.0 is the first version staff use for real work. MINOR goes up for each new screen or feature, PATCH for fixes. Every change is listed here and on the in-app Version history page.
 
+## 0.9.0 - 2026-11-29 (design preview)
+- Picker shows the full order incl. gift/order note and per-line personalisation text.
+- Embroidery: separate given-out and back records in the stock room, apart from staff EMB DONE; packing warns but does not block (rule pending).
+- Orders screen with working filters on demo data.
+
 ## 0.8.1 - 2026-11-29 (design preview)
 - Consolidation: one shared demo state across all screens, kept in this browser only; Reset demo data button.
 - Shortage flag is only a note; packing stays blocked until every piece is picked.

@@ -9,6 +9,7 @@ const NAV = [
   ["/picker", "Picker"],
   ["/packing", "Packing"],
   ["/lifecycle", "Life cycle"],
+  ["/orders", "Orders"],
   ["/admin", "Admin"],
 ];
 

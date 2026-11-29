@@ -11,7 +11,7 @@ export default function Packing() {
       <p className="muted">An order can be packed only after every piece is picked. A shortage blocks packing until the missing piece is picked.</p>
       {rows.length === 0 && <p className="muted">Nothing in picking or ready yet.</p>}
       <table className="tbl">
-        <thead><tr><th>Order</th><th>Pieces</th><th>Picks</th><th>Action</th></tr></thead>
+        <thead><tr><th>Order</th><th>Pieces</th><th>Picks</th><th>Notes</th><th>Action</th></tr></thead>
         <tbody>
           {rows.map((o) => {
             const st = stageOf(o, d.s[o.id]);
@@ -21,6 +21,10 @@ export default function Packing() {
                 <td><b>{o.id}</b></td>
                 <td>{o.items.reduce((a, i) => a + i.qty, 0)}</td>
                 <td><span className={"chip " + (st === "picking" ? "c-orange" : "c-green")}>{st === "picking" ? "In progress" : "Complete"}</span></td>
+                <td>
+                  {o.giftNote && <span className="badge">Gift note</span>}{" "}
+                  {o.emb && !s.embReturned && <span className="badge bad">Embroidery not marked back (not enforced, rule pending)</span>}
+                </td>
                 <td>
                   {st === "packed" ? <span className="chip c-green">Packed</span> : (
                     <button type="button" disabled={st !== "ready_pack"} onClick={() => d.packed(o.id)}>

@@ -1,6 +1,17 @@
 // Single source for the visible change history. Keep in step with CHANGELOG.md and package.json.
 export const CHANGELOG = [
   {
+    version: "0.9.0",
+    date: "2026-11-29",
+    status: "Design preview",
+    changes: [
+      "Picker shows the full order: customer, city, gift or order note and per-line personalisation text.",
+      "Embroidery orders: separate stock-room records for given out and back, kept apart from the staff EMB DONE tap. Packing shows a warning, not a block (rule not decided).",
+      "New Orders screen with working filters on demo data: order number, date, AWB, customer, state, city.",
+      "Picker heading now says pieces removed from rack.",
+    ],
+  },
+  {
     version: "0.8.1",
     date: "2026-11-29",
     status: "Design preview",

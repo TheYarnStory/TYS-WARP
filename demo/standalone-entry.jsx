@@ -9,12 +9,13 @@ import Picker from "../app/picker/page.js";
 import Packing from "../app/packing/page.js";
 import Lifecycle from "../app/lifecycle/page.js";
 import Admin from "../app/admin/page.js";
+import Orders from "../app/orders/page.js";
 import History from "../app/changelog/page.js";
 import Login from "../app/page.js";
 import { CHANGELOG } from "../app/changelog.js";
 import logo from "../public/the-yarn-story-logo.png";
 
-const ROUTES = { "/home": Home, "/staff": Staff, "/stockroom": Stock, "/picker": Picker, "/packing": Packing, "/lifecycle": Lifecycle, "/admin": Admin, "/changelog": History, "/login": Login };
+const ROUTES = { "/home": Home, "/staff": Staff, "/stockroom": Stock, "/picker": Picker, "/packing": Packing, "/lifecycle": Lifecycle, "/admin": Admin, "/orders": Orders, "/changelog": History, "/login": Login };
 
 function Entry({ go }) {
   return (

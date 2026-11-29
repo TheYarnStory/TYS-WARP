@@ -4,6 +4,7 @@ const ROLES = [
   ["/stockroom", "Stock room", "Orders arriving after CARD MADE, cards received, pieces removed, shortages."],
   ["/picker", "Picker", "Full order with item-by-item picking and shortage flag."],
   ["/packing", "Packing", "Only orders whose picks are complete."],
+  ["/orders", "Orders", "Find orders by number, date, AWB, customer, state or city (demo data)."],
   ["/admin", "Admin", "Shopify connection setup and order filters."],
 ];
 

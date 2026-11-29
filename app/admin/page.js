@@ -13,14 +13,7 @@ export default function Admin() {
         <div className="warn">Not connected. This screen is a design preview.</div>
         <button type="button" disabled>Save connection</button>
       </div>
-      <div className="card" style={{ marginTop: 14 }}>
-        <h2>Find orders</h2>
-        <div className="filters">
-          {["Order number", "Date", "AWB", "Customer name", "State", "City"].map((f) => (
-            <label key={f}>{f}<input disabled /></label>
-          ))}
-        </div>
-      </div>
+      <p style={{ marginTop: 14 }}><a href="/orders">Find orders (works on demo data)</a></p>
     </Shell>
   );
 }

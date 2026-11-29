@@ -26,13 +26,17 @@ export default function Picker() {
           </aside>
           <section className="det">
             <h2>{o.id}</h2>
+            <p className="muted">{o.customer} · {o.city}, {o.state}</p>
+            {o.giftNote && <div className="warn"><b>Gift / order note:</b> {o.giftNote}</div>}
+            {o.emb && <div className="warn"><b>Embroidery order.</b> Status: {d.s[o.id].embReturned ? "back in stock room" : d.s[o.id].embHanded ? "given out, not back yet" : "not yet given out"}.</div>}
+            <h3 className="sub">Pieces removed from rack</h3>
             {o.items.map((i) => {
               const s = d.s[o.id];
               const c = s.got[i.sku] || 0;
               const flagged = !!s.short[i.sku];
               return (
                 <div key={i.sku} className="pickrow">
-                  <span>{i.name}<br /><small>{i.sku} · ordered {i.qty}</small></span>
+                  <span>{i.name}<br /><small>{i.sku} · ordered {i.qty}</small>{i.note && <><br /><small className="pnote">Personalisation: {i.note}</small></>}</span>
                   <span className="acts">
                     <button type="button" className="alt step" onClick={() => d.setGot(o.id, i.sku, c - 1, i.qty)} aria-label="One less">-</button>
                     <b className="pq">{c} of {i.qty}</b>

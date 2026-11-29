@@ -12,7 +12,7 @@ const startGot = (o) =>
     : {};
 const fresh = () =>
   Object.fromEntries(
-    ORDERS.map((o) => [o.id, { base: ["ready_pack", "picking"].includes(o.stage) ? "card_received" : o.stage, embDone: false, got: startGot(o), short: {}, packed: false }])
+    ORDERS.map((o) => [o.id, { base: ["ready_pack", "picking"].includes(o.stage) ? "card_received" : o.stage, embDone: false, embHanded: false, embReturned: false, got: startGot(o), short: {}, packed: false }])
   );
 const listeners = new Set();
 let state = null;
@@ -67,6 +67,8 @@ export function useDemo() {
     cardMade: (id) => upd(id, { base: "card_made" }),
     cardReceived: (id) => upd(id, { base: "card_received" }),
     embDone: (id) => upd(id, { embDone: true }),
+    embHanded: (id) => upd(id, { embHanded: true }),
+    embReturned: (id) => upd(id, { embReturned: true }),
     setGot: (id, sku, v, qty) => {
       const n = Math.max(0, Math.min(qty, v));
       const cur = load()[id];
