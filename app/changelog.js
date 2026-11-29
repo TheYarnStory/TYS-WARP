@@ -1,6 +1,16 @@
 // Single source for the visible change history. Keep in step with CHANGELOG.md and package.json.
 export const CHANGELOG = [
   {
+    version: "0.7.0",
+    date: "2026-11-29",
+    status: "Design preview",
+    changes: [
+      "Desktop role screens on demo data: Home, Stock room (card-made queue), Picker, Packing, Admin.",
+      "Packing is blocked until every line is picked.",
+      "Admin Shopify setup screen mock: key is never shown, nothing connected.",
+    ],
+  },
+  {
     version: "0.6.0",
     date: "2026-11-29",
     status: "Design preview",

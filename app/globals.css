@@ -30,3 +30,31 @@ body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color
 .vlink{color:inherit;text-decoration:underline}
 .hist{max-width:640px;margin:0 auto;padding:40px 24px}.hist h1{font:600 28px Georgia,serif}.back{color:#5a3a22;font-size:13px}
 .ver{background:#fff;border:1px solid #ddd0bd;border-radius:10px;padding:6px 18px 12px;margin:14px 0}.ver h2{font:600 18px Georgia,serif}.ver small{font:13px system-ui;color:#7a6652;margin-left:6px}
+.shell .top{background:#5a3a22;color:#fff;padding:8px 20px;display:flex;justify-content:space-between;align-items:center}
+.tl{display:flex;align-items:center;gap:12px}.tl img{height:34px;background:#fff;border-radius:6px;padding:3px 8px}.tl b{letter-spacing:.5px}
+.demo{background:#ffe9a8;color:#5a3a22;padding:3px 10px;border-radius:12px;font-size:12px}
+.body{display:flex;min-height:calc(100vh - 50px)}
+.body nav{width:190px;background:#ebe1d3;padding:14px 0;display:flex;flex-direction:column}
+.body nav a{display:block;padding:10px 20px;color:#2b2118;text-decoration:none}.body nav a.on{background:#fff;font-weight:600;border-left:4px solid #5a3a22}
+.body nav .out{margin-top:auto;color:#7a6652}.body nav .navver{font-size:12px;color:#7a6652}
+.content{flex:1;padding:20px 26px;min-width:0}.content h1{font:600 24px Georgia,serif;margin:0 0 6px}
+.muted{color:#7a6652}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;max-width:760px}
+.tile{background:#fff;border:1px solid #ddd0bd;border-radius:10px;padding:16px;text-decoration:none;color:#2b2118;display:flex;flex-direction:column;gap:6px}.tile b{font-size:17px}.tile span{color:#7a6652;font-size:13px}
+.kds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.kds section{background:#ebe1d3;border-radius:10px;padding:10px;min-height:260px}.kds h3{margin:2px 4px 10px;font-size:14px}.count{background:#fff;border-radius:10px;padding:1px 8px;font-size:12px;margin-left:4px}
+.kcard{background:#fff;border-radius:8px;padding:10px 12px;margin-bottom:10px;border-left:6px solid #ccc;display:flex;flex-direction:column;gap:6px}
+.kcard.red{border-left-color:#c62828}.kcard.orange{border-left-color:#ef8f00}.kcard.green{border-left-color:#2e7d32}
+.badge{font-style:normal;background:#e8d9f5;border-radius:10px;padding:2px 8px;font-size:12px;width:max-content}
+.legend{margin-top:14px;font-size:13px;color:#7a6652}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 12px}
+.dot.red{background:#c62828}.dot.orange{background:#ef8f00}.dot.green{background:#2e7d32}
+.split{display:flex;gap:16px;margin-top:14px;align-items:flex-start}.list{width:240px;background:#fff;border:1px solid #ddd0bd;border-radius:10px;overflow:hidden}
+.qrow{padding:10px 12px;border-top:1px solid #efe6d8;cursor:pointer}.qrow:first-child{border-top:0}.qrow.sel{background:#faf3e6}
+.det{flex:1;background:#fff;border:1px solid #ddd0bd;border-radius:10px;padding:16px;max-width:640px}.det h2{margin:0 0 8px}
+.pickrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #efe6d8}.pickrow small{color:#7a6652}.acts{display:flex;gap:8px}
+.shell button{padding:7px 12px;border:1px solid #5a3a22;background:#5a3a22;color:#fff;border-radius:6px;cursor:pointer;font:inherit}.shell button.alt{background:#fff;color:#5a3a22}.shell button.warnb{background:#c62828;border-color:#c62828}.shell button:disabled{opacity:.45;cursor:not-allowed}
+.warn{background:#fff3cd;border:1px solid #e6cf7a;padding:10px;border-radius:6px;margin:12px 0}.okbox{background:#e6f3e6;border:1px solid #a9cfa9;padding:10px;border-radius:6px;margin:12px 0}
+.tbl{border-collapse:collapse;background:#fff;border:1px solid #ddd0bd;border-radius:10px;margin-top:12px;min-width:560px}.tbl th{background:#ebe1d3;text-align:left;padding:9px 12px;font-size:12px}.tbl td{padding:10px 12px;border-top:1px solid #efe6d8}
+.chip{padding:2px 10px;border-radius:10px;font-size:12px}.c-green{background:#d9f0d9}.c-orange{background:#fff2a8}
+.card{background:#fff;border:1px solid #ddd0bd;border-radius:10px;padding:18px;max-width:640px}.card h2{margin:0 0 4px;font-size:18px}.card input{width:100%;padding:9px 10px;border:1px solid #c9b9a3;border-radius:6px;font:inherit}
+.card label{display:block;margin:12px 0 4px;font-size:12px;color:#7a6652}.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px}
