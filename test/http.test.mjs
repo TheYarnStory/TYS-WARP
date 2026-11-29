@@ -55,3 +55,9 @@ test("logout kills the cookie server side", async () => {
   assert.equal((await post("/api/logout", {}, { cookie })).status, 200);
   assert.equal((await fetch(B + "/api/me", { headers: { cookie } })).status, 401);
 });
+
+test("security headers present", async () => {
+  const r = await fetch(B + "/");
+  assert.equal(r.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(r.headers.get("x-frame-options"), "DENY");
+});

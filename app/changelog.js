@@ -1,6 +1,15 @@
 // Single source for the visible change history. Keep in step with CHANGELOG.md and package.json.
 export const CHANGELOG = [
   {
+    version: "0.11.1",
+    date: "2026-11-29",
+    status: "Design preview",
+    changes: [
+      "Production start now fails closed: without explicit local test mode, sign-in and data calls are refused (no storage is connected).",
+      "Security headers added (no sniffing, no framing, no referrer, no camera/microphone/location).",
+    ],
+  },
+  {
     version: "0.11.0",
     date: "2026-11-29",
     status: "Design preview",

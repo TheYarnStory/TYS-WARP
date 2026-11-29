@@ -2,6 +2,10 @@
 
 Version numbers follow MAJOR.MINOR.PATCH. 0.x means design and build in progress. 1.0.0 is the first version staff use for real work. MINOR goes up for each new screen or feature, PATCH for fixes. Every change is listed here and on the in-app Version history page.
 
+## 0.11.1 - 2026-11-29 (design preview)
+- Fail closed in production unless local test mode is set explicitly.
+- Security headers.
+
 ## 0.11.0 - 2026-11-29 (design preview)
 - Sign-in and all screens use the server in local test mode (made-up orders in server memory, not saved), role-limited screens and reads, server-side sign out.
 - One-file demo keeps browser-only state, no sign-in.
